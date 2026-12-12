@@ -2,12 +2,23 @@
 #include <cstdlib>
 #include <climits>
 #include <limits>
+
+#ifdef _WIN32
+    void clear(){
+        system("cls");
+    }
+#else
+    void clear(){
+        system("clear");
+    }
+#endif
+
 using namespace std;
 void computer_move(char *spaces , char player ,char computer);
-int minimax(char *spaces , bool ismaximizing , char computer , char player);
+int minimax(char *spaces , bool ismaximizing , char computer , char player , int alpha , int beta);
 
 void draw_board(char *spaces){
-    system("clear");
+    clear();
     std::cout << "   |   |   \n";
     std::cout << " " << spaces[0] << " | "<< spaces[1] << " | "<< spaces[2] << " \n";
     std::cout << "___|___|___\n";
@@ -90,10 +101,12 @@ bool check_draw(char *spaces){
 void computer_move(char *spaces , char player ,char computer){
     int bestscore = INT_MIN;
     int bestmove = -1;
+    int alpha = INT_MIN;
+    int beta = INT_MAX;
     for(int i = 0; i < 9 ; i++){
         if(spaces[i] == ' '){
             spaces[i] = computer;
-            int move_score = minimax(spaces , false , computer , player);
+            int move_score = minimax(spaces , false , computer , player, alpha , beta);
             spaces[i] = ' ';
             if(move_score >= bestscore){
                 bestmove = i;
@@ -108,21 +121,25 @@ void computer_move(char *spaces , char player ,char computer){
 }
 
 
-
-
 void choose_sign(char &player , char &computer){
     char sign;
     while(true){;
-        cout << "Choose your sign( O / X ): "; cin >> sign;
-        if(sign == 'O' || sign == 'o' || sign == '0' || sign == 'X' || sign == 'x'){
-            if(sign == '0' || sign == 'o' || sign == 'O'){
-                player = 'O';
-                computer = 'X';
-            }
-            else{
-                player = 'X';
-                computer = 'O';
-            }
+        cout << "Choose your sign( O / X ): ";
+        if(!(cin >> sign)){
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "Please enter a valid input";
+            continue;
+        }
+        cin.ignore(numeric_limits<streamsize>::max() , '\n');
+        if(sign == '0' || sign == 'o' || sign == 'O'){
+            player = 'O';
+            computer = 'X';
+            break;
+        }
+        else if(sign == 'X' || sign == 'x'){
+            player = 'X';
+            computer = 'O';
             break;
         }
         else{
@@ -149,11 +166,11 @@ void moves(char player ,char computer,  char *spaces){
     else{
         while(true){
             computer_move(spaces , player , computer);
-            draw_board(spaces);
             if(check_winner(spaces , player) || check_draw(spaces)){
                 break;
             }
             player_move(spaces , player);
+            draw_board(spaces);
             if(check_winner(spaces , player) || check_draw(spaces)){
                 break;
             }
@@ -186,23 +203,33 @@ int evaluate(char *spaces , char computer , char player){
     return 0;
 }
 
-int minimax(char *spaces , bool ismaximizing , char computer , char player){
+int minimax(char *spaces , bool ismaximizing , char computer , char player , int alpha , int beta){
     int score = evaluate(spaces, computer , player);
     if(score != 0){
         return score;
     }
     int bestscore = ismaximizing ? INT_MIN : INT_MAX;
-    bool fount_move = false;
+    bool found_move = false;
     for(int i = 0 ; i < 9; i++){
         if(spaces[i] == ' '){
-            fount_move = true;
+            found_move = true;
             spaces[i] = ismaximizing ? computer : player;
-            int move_score = minimax(spaces , !ismaximizing , computer , player);
+            int move_score = minimax(spaces , !ismaximizing , computer , player , alpha , beta);
             spaces[i] = ' ';
-            bestscore = ismaximizing ? max(bestscore , move_score) : min(bestscore , move_score);
+            if(ismaximizing){
+                bestscore = max(bestscore, move_score);
+                alpha = max(alpha, bestscore);
+            } 
+            else{
+                bestscore = min(bestscore, move_score);
+                beta = min(beta, bestscore);
+            }
+            if(beta <= alpha){
+                break;
+            }
         }
     }
-    if(!fount_move){
+    if(!found_move){
         return 0;
     }
     return bestscore;
