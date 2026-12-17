@@ -1,6 +1,7 @@
 use std::{cmp::{max, min}, io::{self, Write}};
 
 fn main(){
+    
     let mut spaces:[char;9] = [' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' '];
     let (mut player, mut computer):(char,char) = ('A' , 'B');
     choose_sign(&mut player, &mut computer);

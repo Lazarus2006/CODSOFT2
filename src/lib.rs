@@ -1,4 +1,4 @@
-use std::cmp::{max , min}
+use std::cmp::{max , min};
 use wasm_bindgen::prelude::*;
 
 const WIN_LINES: [[usize; 3]; 8] = [

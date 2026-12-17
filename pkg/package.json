@@ -1,0 +1,15 @@
+{
+  "name": "tic-tac-toe",
+  "type": "module",
+  "version": "0.1.0",
+  "files": [
+    "tic_tac_toe_bg.wasm",
+    "tic_tac_toe.js",
+    "tic_tac_toe.d.ts"
+  ],
+  "main": "tic_tac_toe.js",
+  "types": "tic_tac_toe.d.ts",
+  "sideEffects": [
+    "./snippets/*"
+  ]
+}

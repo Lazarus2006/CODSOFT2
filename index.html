@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Tic-Tac-Toe</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="app">
+
+    <section class="panel panel--sign" aria-labelledby="sign-title">
+        <h2 id="sign-title">Your sign</h2>
+        <div class="sign-group" role="radiogroup" aria-label="Choose your sign">
+        <button type="button" class="sign-btn sign-btn--x is-selected" data-sign="X" role="radio" aria-checked="true">X</button>
+        <button type="button" class="sign-btn sign-btn--o" data-sign="O" role="radio" aria-checked="false">O</button>
+    </div>
+        <p class="hint" id="sign-hint">X goes first. Pick a sign, then tap a cell to start.</p>
+        </section>
+
+        <section class="board-wrap" aria-label="Game board">
+            <div class="board" id="board" role="grid" aria-label="Tic-Tac-Toe board">
+            <button type="button" class="cell" data-index="0" role="gridcell" aria-label="Cell 1, empty"></button>
+            <button type="button" class="cell" data-index="1" role="gridcell" aria-label="Cell 2, empty"></button>
+            <button type="button" class="cell" data-index="2" role="gridcell" aria-label="Cell 3, empty"></button>
+            <button type="button" class="cell" data-index="3" role="gridcell" aria-label="Cell 4, empty"></button>
+            <button type="button" class="cell" data-index="4" role="gridcell" aria-label="Cell 5, empty"></button>
+            <button type="button" class="cell" data-index="5" role="gridcell" aria-label="Cell 6, empty"></button>
+            <button type="button" class="cell" data-index="6" role="gridcell" aria-label="Cell 7, empty"></button>
+            <button type="button" class="cell" data-index="7" role="gridcell" aria-label="Cell 8, empty"></button>
+            <button type="button" class="cell" data-index="8" role="gridcell" aria-label="Cell 9, empty"></button>
+        </div>
+    </section>
+
+    <section class="panel panel--info" aria-labelledby="info-title">
+        <h2 id="info-title" class="visually-hidden">Game info</h2>
+
+    <div class="status" id="status" data-state="idle" role="status" aria-live="polite">
+        <span class="status__text" id="status-text">Choose a sign to begin</span>
+    </div>
+
+    <dl class="scoreboard">
+        <div class="score score--player"><dt>Player</dt><dd id="score-player">0</dd></div>
+        <div class="score score--draw"><dt>Draws</dt><dd id="score-draw">0</dd></div>
+        <div class="score score--computer"><dt>Computer</dt><dd id="score-computer">0</dd></div>
+    </dl>
+
+    <div class="actions">
+        <button type="button" class="btn btn--primary" id="restart-btn">New game</button>
+        <button type="button" class="btn btn--ghost" id="reset-score-btn">Reset score</button>
+    </div>
+    </section>
+
+</main>
+
+<script type="module" src="ui.js"></script>
+</body>
+</html>
